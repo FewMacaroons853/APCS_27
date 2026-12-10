@@ -29,7 +29,32 @@ class starter {
 
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
+        int Strength = 0;
+        int Strength1 = 0;
+        int Strength2 = 0;
+        int Strength3 = 0;
 
-		
+        for(int c = 0; c < passwords.length; c++){
+            String pw = passwords[c];
+            boolean length = pw.length()>=8;
+            boolean symbol = pw.indexOf("!") != -1 || pw.indexOf("@") != -1 || pw.indexOf("#") != -1 || pw.indexOf("$") != -1 || pw.indexOf("%") != -1 || pw.indexOf("^") != -1 || pw.indexOf("&") != -1 || pw.indexOf("*") != -1;
+
+            if(length && symbol){
+                Strength3++;
+            }
+            else if(length){
+                Strength1++;
+            }
+            else if(symbol){
+                Strength2++;
+            }
+            else{
+                Strength++;
+            } 
+        }
+        System.out.println("There are " + Strength1 + " passwords of strength 1 with 8 or more characters.");
+        System.out.println("There are " + Strength2 + " passwords of strength 2 with a special symbol.");
+        System.out.println("There are " + Strength3 + " passwords of strength 3 with both strength 1 and 2.");
+        System.out.println("There are " + Strength  + " passwords with no strength.");
 	}
 }
